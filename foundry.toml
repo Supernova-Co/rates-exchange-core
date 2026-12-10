@@ -1,0 +1,30 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["node_modules", "lib"]
+ignored_error_codes = [
+  6335,
+  5574,
+  3860
+]
+remappings = [
+    "@openzeppelin/=node_modules/@openzeppelin/",
+]
+extra_output_files = [
+  "abi"
+]
+evm_version="Prague"
+solc_version = "0.8.35"
+optimizer = true
+optimizer_runs = 1033
+cbor_metadata = false
+bytecode_hash = "none"
+additional_compiler_profiles = [
+  { name = "size-min", optimizer_runs = 1 },
+]
+compilation_restrictions = [
+  { paths = "src/Manager.sol", optimizer_runs = 1 },
+]
+
+[lint]
+lint_on_build = false
